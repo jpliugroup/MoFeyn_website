@@ -241,6 +241,10 @@ body:has(dialog[open]){overflow:hidden}
 .systems article{border-top:1px solid var(--line);padding-top:20px}
 .systems p{margin:8px 0 0}
 .team-row{margin-top:30px;display:grid;grid-template-columns:2fr 1fr;align-items:start;gap:5%}
+.team-heading{display:flex;align-items:center;gap:16px}
+.team-heading a{display:inline-flex;align-items:center;background:#fff;padding:4px 9px;border-radius:5px;line-height:0}
+.team-heading img{display:block;width:auto;height:42px;max-width:180px;object-fit:contain}
+@media(max-width:760px){.team-heading{gap:10px;flex-wrap:wrap}.team-heading img{height:34px;max-width:145px}}
 .people{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 20px;list-style:none;margin:0;padding:0;font-size:1.06rem;font-weight:550}
 .contact{display:grid;justify-items:start;border-left:2px solid var(--red);padding-left:24px;overflow-wrap:anywhere}
 .contact h3{font-size:1rem;color:var(--muted);margin-bottom:5px}
@@ -641,7 +645,7 @@ function teamSection(){
   ['lam-logo.jpg','https://lam.ln.cn/',L('辽宁材料实验室','Liaoning Academy of Materials')]
  ];
  return `<section id="team" class="tint"><div class="wrap block">
- <h2>${L('开发团队','Development team')}</h2>
+ <h2 class="team-heading"><span>${L('上海科技大学开发团队','Development team based at ShanghaiTech')}</span><a href="https://www.shanghaitech.edu.cn/en/" target="_blank" rel="noopener" aria-label="${L('上海科技大学','ShanghaiTech University')}"><img src="${DATA.logos['shanghaitech-red.svg']}" alt="ShanghaiTech University"></a></h2>
  <div class="team-row"><ul class="people">${people.map(name=>`<li>${name}</li>`).join('')}</ul>
  <div class="contact"><h3>${L('联系团队','Contact')}</h3><b>Jianpeng Liu</b>
  <a href="mailto:liujp@shanghaitech.edu.cn">liujp@shanghaitech.edu.cn</a>
